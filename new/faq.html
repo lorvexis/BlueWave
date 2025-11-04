@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FAQ — BlueWave Secure Trading Platform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  
+<header>
+  <div class="container navbar">
+    <div class="logo">BlueWave Secure Trading</div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="assets.html">Assets</a>
+      <a href="database.html">Database</a>
+      <a href="security.html">Security</a>
+      <a href="demo.html">Live Demo</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    
+    <h1 class="page-title">Frequently Asked Questions</h1>
+    <p class="page-subtitle">
+      Common questions about the BlueWave platform, its purpose, and capabilities.
+    </p>
+
+    <section class="section">
+      <h2 class="page-title">General Questions</h2>
+      <div class="grid">
+        
+        <div class="faq-item">
+          <div class="faq-question">What is BlueWave Secure Trading Platform?</div>
+          <p>BlueWave is an educational trading platform created by students at Astana IT University. It demonstrates professional database design, cybersecurity practices, and trading system architecture. The platform includes a working demo with simulated trading capabilities.</p>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">Is this real trading or simulation?</div>
+          <p>This is entirely a simulation for educational purposes. All prices are simulated, all money is virtual, and no real financial transactions occur. It's designed to help users understand how trading platforms work without any financial risk.</p>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">Who created this platform?</div>
+          <p>BlueWave was created by Islam, Alinazar, and Bekzhan, students at Astana IT University in Kazakhstan. The project combines coursework in database management systems, cybersecurity, and web development.</p>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">Can I use this for my own projects or learning?</div>
+          <p>Yes! The platform is designed as an educational resource. You can study the database schema, security implementations, and UI design patterns. However, this is a demonstration project and would require significant enhancements for production use.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="page-title">Technical Questions</h2>
+      <div class="grid">
+        
+        <div class="faq-item">
+          <div class="faq-question">What technologies are used in this platform?</div>
+          <p>The frontend uses HTML5, CSS3, and vanilla JavaScript. The database schema is designed for PostgreSQL with proper normalization and foreign key constraints. Security features include prepared statements, bcrypt password hashing, and TLS encryption.</p>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">How does the database schema work?</div>
+          <p>The platform uses six core tables: Users, Accounts, Assets, Orders, Trades, and Positions. These tables are connected through foreign keys to maintain referential integrity. Each table has appropriate constraints like CHECK, UNIQUE, and NOT NULL to ensure data quality.</p>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">What security measures are implemented?</div>
+          <p>The platform demonstrates multiple security layers: SQL injection prevention through prepared statements, password hashing with bcrypt, HTTPS/TLS encryption, multi-factor authentication support, role-based access control (RBAC), and comprehensive audit logging.</p>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">Is the live demo safe to use?</div>
+          <p>Yes, absolutely! The demo runs entirely in your browser with simulated data. No personal information is collected, no real money is involved, and all "trading" is fictional. It's completely risk-free.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="page-title">Features & Functionality</h2>
+      <div class="grid">
+        
+        <div class="faq-item">
+          <div class="faq-question">What assets can I trade?</div>
+          <p>The platform features 20 cryptocurrency assets including Bitcoin (BTC), Ethereum (ETH), Solana (SOL), BNB, Cardano (ADA), and 15 others. Each asset has its own detail page with simulated price charts and trading metrics.</p>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">How do prices update in the demo?</div>
+          <p>Prices update every 3 seconds using a JavaScript timer that applies random volatility to simulate market movements. The price changes are realistic but completely fictional and not connected to actual cryptocurrency markets.</p>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">Can I see my trading history?</div>
+          <p>Yes! The demo tracks all your simulated orders and positions. You'll see a complete history of buys and sells, current positions with profit/loss calculations, and your account balance. All data resets when you refresh the page.</p>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">What happens to my data?</div>
+          <p>All demo trading data is stored locally in your browser's memory and is not sent to any server. When you close or refresh the page, all your simulated trades are cleared. We don't collect or store any user data.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="page-title">Educational Use</h2>
+      <div class="grid">
+        
+        <div class="faq-item">
+          <div class="faq-question">Can I use this for my class or presentation?</div>
+          <p>Absolutely! The platform is designed as an educational resource. Feel free to reference it in presentations, use it for demonstrations, or study the code. We'd appreciate attribution to the creators at Astana IT University.</p>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">Are there any documentation resources?</div>
+          <p>Yes! The platform includes detailed documentation for the database schema, security measures, and system architecture. Check the Database, Security, and Architecture pages for technical details and best practices.</p>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">What could I learn from this project?</div>
+          <p>You can learn about: relational database design and normalization, SQL injection prevention techniques, password security and encryption, foreign key relationships, transaction management, trading system architecture, and responsive web design patterns.</p>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">How would this evolve into a production system?</div>
+          <p>Converting this to production would require: real-time market data integration, actual authentication system with secure session management, database backend with API layer, payment processing integration, regulatory compliance implementation, professional hosting infrastructure, and comprehensive testing.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="page-title">Still Have Questions?</h2>
+      <div class="card">
+        <h3>Contact Us</h3>
+        <p>If you have additional questions about the platform, technical implementation, or would like to discuss collaboration, please reach out through our contact page.</p>
+        <p style="margin-top: 1rem;">
+          <a href="contact.html" class="btn btn-primary">Get in Touch</a>
+        </p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>© 2025 BlueWave Secure Trading Platform. Educational Demo by Islam, Alinazar & Bekzhan — Astana IT University</div>
+    <div class="footer-links">
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="architecture.html">Architecture</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

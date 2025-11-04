@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Security — BlueWave Secure Trading Platform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  
+<header>
+  <div class="container navbar">
+    <div class="logo">BlueWave Secure Trading</div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="assets.html">Assets</a>
+      <a href="database.html">Database</a>
+      <a href="security.html">Security</a>
+      <a href="demo.html">Live Demo</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    
+    <h1 class="page-title">Cybersecurity Measures</h1>
+    <p class="page-subtitle">
+      Multi-layered security architecture protecting user data, transactions, and system integrity.
+    </p>
+
+    <div class="alert-demo">
+      <strong>🔒 Security Focus:</strong> This platform demonstrates industry-standard security practices for financial applications, including encryption, authentication, and audit logging.
+    </div>
+
+    <section class="section">
+      <h2 class="page-title">Security Architecture Layers</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>🛡️ Layer 1: Network Security</h3>
+          <p>Protection at the network perimeter to prevent unauthorized access and attacks.</p>
+          <ul class="features-list">
+            <li><strong>HTTPS/TLS 1.3:</strong> All traffic encrypted in transit</li>
+            <li><strong>DDoS Protection:</strong> Rate limiting and traffic filtering</li>
+            <li><strong>Firewall Rules:</strong> Restricted port access</li>
+            <li><strong>VPN Support:</strong> Secure admin access</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>🔐 Layer 2: Application Security</h3>
+          <p>Security controls within the application logic and API endpoints.</p>
+          <ul class="features-list">
+            <li><strong>SQL Injection Prevention:</strong> Prepared statements</li>
+            <li><strong>XSS Protection:</strong> Input sanitization</li>
+            <li><strong>CSRF Tokens:</strong> Request validation</li>
+            <li><strong>Session Management:</strong> Secure cookies</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>🗄️ Layer 3: Data Security</h3>
+          <p>Protecting sensitive data at rest and during processing.</p>
+          <ul class="features-list">
+            <li><strong>Encryption at Rest:</strong> AES-256 for databases</li>
+            <li><strong>Password Hashing:</strong> bcrypt with salt</li>
+            <li><strong>PII Protection:</strong> Sensitive data masked</li>
+            <li><strong>Secure Backups:</strong> Encrypted and offsite</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="page-title">Authentication & Authorization</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>🔑 Multi-Factor Authentication (MFA)</h3>
+          <p>Additional security layer beyond username and password to verify user identity.</p>
+          <div style="margin-top: 1rem; padding: 1rem; background: #F8FAFC; border-radius: 0.75rem;">
+            <div style="font-weight: 600; margin-bottom: 0.5rem; color: #1E3A8A;">MFA Options:</div>
+            <div class="chip-row">
+              <span class="chip">📱 SMS Codes</span>
+              <span class="chip">📧 Email Verification</span>
+              <span class="chip">🔐 TOTP Authenticator</span>
+              <span class="chip">🔑 Hardware Tokens</span>
+            </div>
+            <div style="margin-top: 0.75rem; font-size: 0.9rem; color: #64748B;">
+              Users can enable multiple MFA methods for redundancy. TOTP (Time-based One-Time Password) via apps like Google Authenticator or Authy is recommended for highest security.
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>👥 Role-Based Access Control (RBAC)</h3>
+          <p>Granular permission system ensuring users only access authorized resources.</p>
+          <table class="table" style="margin-top: 1rem;">
+            <tr>
+              <th>Role</th>
+              <th>Permissions</th>
+            </tr>
+            <tr>
+              <td><strong>User</strong></td>
+              <td>View assets, place orders, manage own account</td>
+            </tr>
+            <tr>
+              <td><strong>Premium</strong></td>
+              <td>+ Advanced charts, API access, priority support</td>
+            </tr>
+            <tr>
+              <td><strong>Admin</strong></td>
+              <td>+ User management, system configuration</td>
+            </tr>
+            <tr>
+              <td><strong>Auditor</strong></td>
+              <td>Read-only access to logs and transactions</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="page-title">SQL Injection Prevention</h2>
+      <div class="card">
+        <h3>🛡️ Prepared Statements & Parameterized Queries</h3>
+        <p>The primary defense against SQL injection attacks. Never concatenate user input into SQL strings.</p>
+        
+        <div style="margin-top: 1.5rem;">
+          <div style="color: #DC2626; font-weight: 600; margin-bottom: 0.5rem;">❌ Vulnerable Code (Never Do This):</div>
+          <div style="background: #FEE2E2; padding: 1rem; border-radius: 0.75rem; font-family: monospace; font-size: 0.85rem; border: 2px solid #DC2626;">
+query = "SELECT * FROM users WHERE email = '" + userInput + "'"
+          </div>
+          <div style="margin-top: 0.5rem; font-size: 0.9rem; color: #991B1B;">
+            <strong>Attack Example:</strong> User enters: <code>admin' OR '1'='1</code> to bypass authentication
+          </div>
+        </div>
+
+        <div style="margin-top: 1.5rem;">
+          <div style="color: #16A34A; font-weight: 600; margin-bottom: 0.5rem;">✅ Secure Code (Always Use This):</div>
+          <div style="background: #DCFCE7; padding: 1rem; border-radius: 0.75rem; font-family: monospace; font-size: 0.85rem; border: 2px solid #16A34A;">
+query = "SELECT * FROM users WHERE email = ?"
+db.execute(query, [userInput])
+          </div>
+          <div style="margin-top: 0.5rem; font-size: 0.9rem; color: #166534;">
+            <strong>Why It's Safe:</strong> User input is treated as data, not executable SQL code
+          </div>
+        </div>
+
+        <div style="margin-top: 1.5rem; padding: 1rem; background: #EFF6FF; border-radius: 0.75rem; border-left: 4px solid #2563EB;">
+          <div style="font-weight: 600; margin-bottom: 0.5rem; color: #1E3A8A;">Additional SQL Injection Defenses:</div>
+          <ul style="margin-left: 1.5rem; color: #475569;">
+            <li>Input validation with whitelists</li>
+            <li>Stored procedures with parameter binding</li>
+            <li>ORM (Object-Relational Mapping) frameworks</li>
+            <li>Least privilege database accounts</li>
+            <li>Web Application Firewall (WAF) rules</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="page-title">Encryption Standards</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>🔒 Data at Rest</h3>
+          <p>All sensitive data stored in databases and file systems is encrypted.</p>
+          <table class="table" style="margin-top: 1rem;">
+            <tr>
+              <th>Data Type</th>
+              <th>Encryption Method</th>
+            </tr>
+            <tr>
+              <td>Database Files</td>
+              <td>AES-256-GCM</td>
+            </tr>
+            <tr>
+              <td>Passwords</td>
+              <td>bcrypt (cost: 12)</td>
+            </tr>
+            <tr>
+              <td>API Keys</td>
+              <td>AES-256 + HSM</td>
+            </tr>
+            <tr>
+              <td>Backups</td>
+              <td>AES-256 + GPG</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>🚀 Data in Transit</h3>
+          <p>All network communications are encrypted to prevent eavesdropping.</p>
+          <table class="table" style="margin-top: 1rem;">
+            <tr>
+              <th>Protocol</th>
+              <th>Security Level</th>
+            </tr>
+            <tr>
+              <td>HTTPS (TLS 1.3)</td>
+              <td>Perfect Forward Secrecy</td>
+            </tr>
+            <tr>
+              <td>WebSocket Secure</td>
+              <td>wss:// protocol</td>
+            </tr>
+            <tr>
+              <td>Database Connections</td>
+              <td>SSL/TLS required</td>
+            </tr>
+            <tr>
+              <td>API Endpoints</td>
+              <td>HTTPS only</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="page-title">Audit Logging & Monitoring</h2>
+      <div class="card">
+        <h3>📋 Comprehensive Activity Tracking</h3>
+        <p>Every significant action is logged for security audits and compliance.</p>
+        
+        <div class="grid-3" style="margin-top: 1rem;">
+          <div style="padding: 1rem; background: #F8FAFC; border-radius: 0.75rem;">
+            <div style="font-weight: 600; color: #1E3A8A; margin-bottom: 0.5rem;">Authentication Events</div>
+            <ul style="margin-left: 1.5rem; font-size: 0.9rem; color: #475569;">
+              <li>Login attempts (success/fail)</li>
+              <li>MFA verification</li>
+              <li>Password changes</li>
+              <li>Session creation/termination</li>
+            </ul>
+          </div>
+
+          <div style="padding: 1rem; background: #F8FAFC; border-radius: 0.75rem;">
+            <div style="font-weight: 600; color: #1E3A8A; margin-bottom: 0.5rem;">Trading Activities</div>
+            <ul style="margin-left: 1.5rem; font-size: 0.9rem; color: #475569;">
+              <li>Order placement</li>
+              <li>Trade execution</li>
+              <li>Balance changes</li>
+              <li>Withdrawal requests</li>
+            </ul>
+          </div>
+
+          <div style="padding: 1rem; background: #F8FAFC; border-radius: 0.75rem;">
+            <div style="font-weight: 600; color: #1E3A8A; margin-bottom: 0.5rem;">System Events</div>
+            <ul style="margin-left: 1.5rem; font-size: 0.9rem; color: #475569;">
+              <li>Admin actions</li>
+              <li>Configuration changes</li>
+              <li>Security alerts</li>
+              <li>Error incidents</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="margin-top: 1.5rem; padding: 1rem; background: #FEF3C7; border-radius: 0.75rem; border-left: 4px solid #FBBF24;">
+          <div style="font-weight: 600; color: #92400E; margin-bottom: 0.5rem;">Anomaly Detection:</div>
+          <div style="font-size: 0.9rem; color: #78350F;">
+            Automated monitoring systems flag suspicious patterns such as: multiple failed login attempts, unusual trading volumes, access from new locations, or rapid-fire API requests.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="page-title">Security Incident Response</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>🚨 Incident Response Plan</h3>
+          <p>Structured approach to handling security breaches and threats.</p>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-title">1. Detection & Identification</div>
+              <div style="font-size: 0.9rem; color: #64748B;">Automated alerts + manual monitoring identify potential incidents</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-title">2. Containment</div>
+              <div style="font-size: 0.9rem; color: #64748B;">Isolate affected systems to prevent spread of damage</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-title">3. Eradication</div>
+              <div style="font-size: 0.9rem; color: #64748B;">Remove threat and patch vulnerabilities</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-title">4. Recovery</div>
+              <div style="font-size: 0.9rem; color: #64748B;">Restore services and verify system integrity</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-title">5. Post-Incident Review</div>
+              <div style="font-size: 0.9rem; color: #64748B;">Document lessons learned and improve defenses</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>📞 Security Contact</h3>
+          <p>Report vulnerabilities responsibly through our security program.</p>
+          <div style="margin-top: 1rem; padding: 1rem; background: #F8FAFC; border-radius: 0.75rem;">
+            <div style="font-weight: 600; margin-bottom: 0.75rem; color: #1E3A8A;">Responsible Disclosure:</div>
+            <div style="font-size: 0.9rem; color: #475569; line-height: 1.6;">
+              <strong>Email:</strong> security@bluewave-demo.edu<br>
+              <strong>PGP Key:</strong> Available on request<br>
+              <strong>Response Time:</strong> Within 24 hours<br>
+              <strong>Bug Bounty:</strong> Educational recognition
+            </div>
+          </div>
+          <div style="margin-top: 1rem; padding: 1rem; background: #EFF6FF; border-radius: 0.75rem;">
+            <div style="font-size: 0.85rem; color: #1E40AF;">
+              <strong>Note:</strong> This is an educational platform. While we implement real security measures, please do not attempt actual penetration testing without explicit permission.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="page-title">Compliance & Standards</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>📜 Regulatory Framework</h3>
+          <p>Alignment with financial industry security standards.</p>
+          <div class="pill-row">
+            <span class="pill">GDPR Ready</span>
+            <span class="pill">PCI DSS Aware</span>
+            <span class="pill">SOC 2 Principles</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>🔐 Security Standards</h3>
+          <p>Following industry best practices and frameworks.</p>
+          <div class="pill-row">
+            <span class="pill">OWASP Top 10</span>
+            <span class="pill">NIST Framework</span>
+            <span class="pill">ISO 27001</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>✅ Regular Audits</h3>
+          <p>Continuous security assessment and improvement.</p>
+          <div class="pill-row">
+            <span class="pill">Quarterly Reviews</span>
+            <span class="pill">Penetration Testing</span>
+            <span class="pill">Code Scanning</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>© 2025 BlueWave Secure Trading Platform. Educational Demo by Islam, Alinazar & Bekzhan — Astana IT University</div>
+    <div class="footer-links">
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="architecture.html">Architecture</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

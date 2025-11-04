@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Database Schema — BlueWave Secure Trading Platform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  
+<header>
+  <div class="container navbar">
+    <div class="logo">BlueWave Secure Trading</div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="assets.html">Assets</a>
+      <a href="database.html">Database</a>
+      <a href="security.html">Security</a>
+      <a href="demo.html">Live Demo</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    
+    <h1 class="page-title">Database Schema Design</h1>
+    <p class="page-subtitle">
+      Professional relational database architecture designed for transaction safety, data integrity, and scalability.
+    </p>
+
+    <div class="alert-demo">
+      <strong>🗄️ Educational Schema:</strong> This database design demonstrates best practices for financial trading platforms including proper normalization, referential integrity, and ACID compliance.
+    </div>
+
+    <section class="section">
+      <h2 class="page-title">Core Tables Overview</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>👤 Users Table</h3>
+          <p>Stores user authentication and profile information with security best practices.</p>
+          <table class="table">
+            <tr>
+              <th>Column</th>
+              <th>Type</th>
+              <th>Constraints</th>
+            </tr>
+            <tr>
+              <td>user_id</td>
+              <td>SERIAL</td>
+              <td>PRIMARY KEY</td>
+            </tr>
+            <tr>
+              <td>email</td>
+              <td>VARCHAR(255)</td>
+              <td>UNIQUE, NOT NULL</td>
+            </tr>
+            <tr>
+              <td>password_hash</td>
+              <td>VARCHAR(255)</td>
+              <td>NOT NULL</td>
+            </tr>
+            <tr>
+              <td>full_name</td>
+              <td>VARCHAR(100)</td>
+              <td>NOT NULL</td>
+            </tr>
+            <tr>
+              <td>created_at</td>
+              <td>TIMESTAMP</td>
+              <td>DEFAULT NOW()</td>
+            </tr>
+            <tr>
+              <td>is_active</td>
+              <td>BOOLEAN</td>
+              <td>DEFAULT TRUE</td>
+            </tr>
+          </table>
+          <div class="pill-row">
+            <span class="pill">Passwords Hashed</span>
+            <span class="pill">Email Unique</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>💰 Accounts Table</h3>
+          <p>Trading accounts linked to users with balance tracking and multi-currency support.</p>
+          <table class="table">
+            <tr>
+              <th>Column</th>
+              <th>Type</th>
+              <th>Constraints</th>
+            </tr>
+            <tr>
+              <td>account_id</td>
+              <td>SERIAL</td>
+              <td>PRIMARY KEY</td>
+            </tr>
+            <tr>
+              <td>user_id</td>
+              <td>INTEGER</td>
+              <td>FOREIGN KEY → Users</td>
+            </tr>
+            <tr>
+              <td>account_type</td>
+              <td>VARCHAR(50)</td>
+              <td>NOT NULL</td>
+            </tr>
+            <tr>
+              <td>balance</td>
+              <td>DECIMAL(18,8)</td>
+              <td>DEFAULT 0, CHECK ≥ 0</td>
+            </tr>
+            <tr>
+              <td>currency</td>
+              <td>VARCHAR(10)</td>
+              <td>DEFAULT 'USD'</td>
+            </tr>
+            <tr>
+              <td>created_at</td>
+              <td>TIMESTAMP</td>
+              <td>DEFAULT NOW()</td>
+            </tr>
+          </table>
+          <div class="pill-row">
+            <span class="pill">Balance Validated</span>
+            <span class="pill">Foreign Key</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>📊 Assets Table</h3>
+          <p>Tradeable digital assets with current pricing and metadata.</p>
+          <table class="table">
+            <tr>
+              <th>Column</th>
+              <th>Type</th>
+              <th>Constraints</th>
+            </tr>
+            <tr>
+              <td>asset_id</td>
+              <td>SERIAL</td>
+              <td>PRIMARY KEY</td>
+            </tr>
+            <tr>
+              <td>symbol</td>
+              <td>VARCHAR(10)</td>
+              <td>UNIQUE, NOT NULL</td>
+            </tr>
+            <tr>
+              <td>name</td>
+              <td>VARCHAR(100)</td>
+              <td>NOT NULL</td>
+            </tr>
+            <tr>
+              <td>current_price</td>
+              <td>DECIMAL(18,8)</td>
+              <td>NOT NULL, CHECK > 0</td>
+            </tr>
+            <tr>
+              <td>market_cap</td>
+              <td>BIGINT</td>
+              <td>NULL</td>
+            </tr>
+            <tr>
+              <td>is_active</td>
+              <td>BOOLEAN</td>
+              <td>DEFAULT TRUE</td>
+            </tr>
+          </table>
+          <div class="pill-row">
+            <span class="pill">Symbol Unique</span>
+            <span class="pill">Price Validated</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>📝 Orders Table</h3>
+          <p>Buy and sell orders with status tracking and execution details.</p>
+          <table class="table">
+            <tr>
+              <th>Column</th>
+              <th>Type</th>
+              <th>Constraints</th>
+            </tr>
+            <tr>
+              <td>order_id</td>
+              <td>SERIAL</td>
+              <td>PRIMARY KEY</td>
+            </tr>
+            <tr>
+              <td>account_id</td>
+              <td>INTEGER</td>
+              <td>FOREIGN KEY → Accounts</td>
+            </tr>
+            <tr>
+              <td>asset_id</td>
+              <td>INTEGER</td>
+              <td>FOREIGN KEY → Assets</td>
+            </tr>
+            <tr>
+              <td>order_type</td>
+              <td>VARCHAR(10)</td>
+              <td>CHECK IN ('BUY','SELL')</td>
+            </tr>
+            <tr>
+              <td>quantity</td>
+              <td>DECIMAL(18,8)</td>
+              <td>NOT NULL, CHECK > 0</td>
+            </tr>
+            <tr>
+              <td>price</td>
+              <td>DECIMAL(18,8)</td>
+              <td>NOT NULL, CHECK > 0</td>
+            </tr>
+            <tr>
+              <td>status</td>
+              <td>VARCHAR(20)</td>
+              <td>DEFAULT 'PENDING'</td>
+            </tr>
+            <tr>
+              <td>created_at</td>
+              <td>TIMESTAMP</td>
+              <td>DEFAULT NOW()</td>
+            </tr>
+          </table>
+          <div class="pill-row">
+            <span class="pill">Order Types</span>
+            <span class="pill">Status Tracking</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🔄 Trades Table</h3>
+          <p>Executed trades with complete transaction history and audit trail.</p>
+          <table class="table">
+            <tr>
+              <th>Column</th>
+              <th>Type</th>
+              <th>Constraints</th>
+            </tr>
+            <tr>
+              <td>trade_id</td>
+              <td>SERIAL</td>
+              <td>PRIMARY KEY</td>
+            </tr>
+            <tr>
+              <td>order_id</td>
+              <td>INTEGER</td>
+              <td>FOREIGN KEY → Orders</td>
+            </tr>
+            <tr>
+              <td>executed_price</td>
+              <td>DECIMAL(18,8)</td>
+              <td>NOT NULL</td>
+            </tr>
+            <tr>
+              <td>executed_quantity</td>
+              <td>DECIMAL(18,8)</td>
+              <td>NOT NULL</td>
+            </tr>
+            <tr>
+              <td>fees</td>
+              <td>DECIMAL(18,8)</td>
+              <td>DEFAULT 0</td>
+            </tr>
+            <tr>
+              <td>executed_at</td>
+              <td>TIMESTAMP</td>
+              <td>DEFAULT NOW()</td>
+            </tr>
+          </table>
+          <div class="pill-row">
+            <span class="pill">Audit Trail</span>
+            <span class="pill">Fee Tracking</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>📈 Positions Table</h3>
+          <p>Current holdings and portfolio positions for each account.</p>
+          <table class="table">
+            <tr>
+              <th>Column</th>
+              <th>Type</th>
+              <th>Constraints</th>
+            </tr>
+            <tr>
+              <td>position_id</td>
+              <td>SERIAL</td>
+              <td>PRIMARY KEY</td>
+            </tr>
+            <tr>
+              <td>account_id</td>
+              <td>INTEGER</td>
+              <td>FOREIGN KEY → Accounts</td>
+            </tr>
+            <tr>
+              <td>asset_id</td>
+              <td>INTEGER</td>
+              <td>FOREIGN KEY → Assets</td>
+            </tr>
+            <tr>
+              <td>quantity</td>
+              <td>DECIMAL(18,8)</td>
+              <td>NOT NULL, CHECK ≥ 0</td>
+            </tr>
+            <tr>
+              <td>avg_buy_price</td>
+              <td>DECIMAL(18,8)</td>
+              <td>NOT NULL</td>
+            </tr>
+            <tr>
+              <td>updated_at</td>
+              <td>TIMESTAMP</td>
+              <td>DEFAULT NOW()</td>
+            </tr>
+          </table>
+          <div class="pill-row">
+            <span class="pill">Portfolio Tracking</span>
+            <span class="pill">Cost Basis</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="page-title">Database Features & Best Practices</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>🔗 Referential Integrity</h3>
+          <p>Foreign key constraints ensure data consistency across tables. Orders reference valid accounts and assets, trades reference valid orders, and positions maintain accurate links.</p>
+          <ul class="features-list">
+            <li><strong>CASCADE on delete:</strong> Cleanup dependent records</li>
+            <li><strong>Foreign keys:</strong> All relationships enforced</li>
+            <li><strong>Orphan prevention:</strong> No dangling references</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>✅ Data Validation</h3>
+          <p>CHECK constraints and NOT NULL requirements prevent invalid data entry. Balances cannot be negative, prices must be positive, and order types are restricted to valid values.</p>
+          <ul class="features-list">
+            <li><strong>CHECK constraints:</strong> Balance ≥ 0, Price > 0</li>
+            <li><strong>UNIQUE constraints:</strong> Email, Symbol uniqueness</li>
+            <li><strong>ENUM types:</strong> Restricted value sets</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>⚡ Performance Optimization</h3>
+          <p>Strategic indexing on frequently queried columns ensures fast data retrieval. Indexes on foreign keys, email lookups, and timestamp ranges optimize query performance.</p>
+          <ul class="features-list">
+            <li><strong>Primary keys:</strong> Automatic indexing</li>
+            <li><strong>Foreign keys:</strong> Indexed for joins</li>
+            <li><strong>Unique columns:</strong> Fast lookups</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="page-title">Entity Relationship Diagram</h2>
+      <div class="card">
+        <h3>Database Relationships</h3>
+        <p style="margin-bottom: 1rem;">The following diagram shows how tables relate to each other:</p>
+        <div style="background: #F8FAFC; padding: 2rem; border-radius: 0.75rem; font-family: monospace; font-size: 0.85rem; line-height: 1.8;">
+          <div style="color: #1E3A8A; font-weight: 600; margin-bottom: 0.5rem;">Users (1) ----&lt; (M) Accounts</div>
+          <div style="padding-left: 2rem; color: #64748B;">• One user can have multiple accounts</div>
+          <div style="padding-left: 2rem; color: #64748B; margin-bottom: 1rem;">• Each account belongs to one user</div>
+          
+          <div style="color: #1E3A8A; font-weight: 600; margin-bottom: 0.5rem;">Accounts (1) ----&lt; (M) Orders</div>
+          <div style="padding-left: 2rem; color: #64748B;">• One account can place multiple orders</div>
+          <div style="padding-left: 2rem; color: #64748B; margin-bottom: 1rem;">• Each order belongs to one account</div>
+          
+          <div style="color: #1E3A8A; font-weight: 600; margin-bottom: 0.5rem;">Assets (1) ----&lt; (M) Orders</div>
+          <div style="padding-left: 2rem; color: #64748B;">• One asset can have multiple orders</div>
+          <div style="padding-left: 2rem; color: #64748B; margin-bottom: 1rem;">• Each order is for one asset</div>
+          
+          <div style="color: #1E3A8A; font-weight: 600; margin-bottom: 0.5rem;">Orders (1) ----&lt; (M) Trades</div>
+          <div style="padding-left: 2rem; color: #64748B;">• One order can result in multiple trades</div>
+          <div style="padding-left: 2rem; color: #64748B; margin-bottom: 1rem;">• Each trade executes one order</div>
+          
+          <div style="color: #1E3A8A; font-weight: 600; margin-bottom: 0.5rem;">Accounts (1) ----&lt; (M) Positions</div>
+          <div style="padding-left: 2rem; color: #64748B;">• One account can hold multiple positions</div>
+          <div style="padding-left: 2rem; color: #64748B; margin-bottom: 1rem;">• Each position belongs to one account</div>
+          
+          <div style="color: #1E3A8A; font-weight: 600; margin-bottom: 0.5rem;">Assets (1) ----&lt; (M) Positions</div>
+          <div style="padding-left: 2rem; color: #64748B;">• One asset can be held in multiple positions</div>
+          <div style="padding-left: 2rem; color: #64748B;">• Each position is for one asset</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="page-title">SQL Implementation</h2>
+      <p class="page-subtitle">PostgreSQL-compatible table creation scripts with all constraints.</p>
+      <div class="card">
+        <h3>Example: Create Users Table</h3>
+        <div style="background: #0F172A; color: #E2E8F0; padding: 1.25rem; border-radius: 0.75rem; font-family: monospace; font-size: 0.85rem; overflow-x: auto;">
+<pre style="margin: 0;">CREATE TABLE users (
+    user_id SERIAL PRIMARY KEY,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    full_name VARCHAR(100) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    is_active BOOLEAN DEFAULT TRUE
+);
+
+CREATE INDEX idx_users_email ON users(email);
+CREATE INDEX idx_users_created ON users(created_at);</pre>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 1.5rem;">
+        <h3>Example: Create Orders Table with Foreign Keys</h3>
+        <div style="background: #0F172A; color: #E2E8F0; padding: 1.25rem; border-radius: 0.75rem; font-family: monospace; font-size: 0.85rem; overflow-x: auto;">
+<pre style="margin: 0;">CREATE TABLE orders (
+    order_id SERIAL PRIMARY KEY,
+    account_id INTEGER NOT NULL,
+    asset_id INTEGER NOT NULL,
+    order_type VARCHAR(10) NOT NULL CHECK (order_type IN ('BUY', 'SELL')),
+    quantity DECIMAL(18,8) NOT NULL CHECK (quantity > 0),
+    price DECIMAL(18,8) NOT NULL CHECK (price > 0),
+    status VARCHAR(20) DEFAULT 'PENDING',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    
+    FOREIGN KEY (account_id) REFERENCES accounts(account_id) ON DELETE CASCADE,
+    FOREIGN KEY (asset_id) REFERENCES assets(asset_id) ON DELETE CASCADE
+);
+
+CREATE INDEX idx_orders_account ON orders(account_id);
+CREATE INDEX idx_orders_asset ON orders(asset_id);
+CREATE INDEX idx_orders_status ON orders(status);</pre>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>© 2025 BlueWave Secure Trading Platform. Educational Demo by Islam, Alinazar & Bekzhan — Astana IT University</div>
+    <div class="footer-links">
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="architecture.html">Architecture</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

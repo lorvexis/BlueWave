@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Live Demo — BlueWave Secure Trading Platform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  
+<header>
+  <div class="container navbar">
+    <div class="logo">BlueWave Secure Trading</div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="assets.html">Assets</a>
+      <a href="database.html">Database</a>
+      <a href="security.html">Security</a>
+      <a href="demo.html">Live Demo</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    
+    <h1 class="page-title">Live Trading Simulator</h1>
+    <p class="page-subtitle">
+      Experience real-time trading with simulated prices and instant order execution.
+    </p>
+
+    <div class="alert-demo">
+      <strong>🎮 Demo Mode:</strong> This is a simulation with fake money and simulated prices. No real trading occurs. Perfect for learning without risk!
+    </div>
+
+    <div class="demo-section">
+      <div class="demo-grid">
+        
+        <!-- Market Panel -->
+        <div>
+          <div class="market-panel">
+            <h2 style="color: #1E3A8A; margin-bottom: 1rem;">Market Prices</h2>
+            <div id="assetsList"></div>
+          </div>
+
+          <div class="orders-panel">
+            <h3 class="positions-title">Your Order History</h3>
+            <div id="orderHistory"></div>
+          </div>
+        </div>
+
+        <!-- Trading Panel -->
+        <div>
+          <div class="account-info">
+            <div style="margin-bottom: 0.5rem; color: #64748B; font-size: 0.9rem;">Account Balance</div>
+            <div class="balance" id="balance">$10,000.00</div>
+            <div style="margin-top: 0.25rem; font-size: 0.85rem; color: #64748B;">
+              Available: <span id="availableBalance">$10,000.00</span>
+            </div>
+          </div>
+
+          <div class="order-panel">
+            <h3 style="margin-bottom: 1rem; color: #1E3A8A;">Place Order</h3>
+            
+            <div class="form-field">
+              <label>Select Asset</label>
+              <select id="assetSelect">
+                <option value="BTC">Bitcoin (BTC)</option>
+                <option value="ETH">Ethereum (ETH)</option>
+                <option value="SOL">Solana (SOL)</option>
+                <option value="BNB">BNB</option>
+                <option value="ADA">Cardano (ADA)</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label>Current Price</label>
+              <input type="text" id="currentPrice" value="$56,000" readonly style="background: #E2E8F0;" />
+            </div>
+
+            <div class="form-field">
+              <label>Quantity</label>
+              <input type="number" id="quantity" value="0.01" step="0.01" min="0.001" />
+            </div>
+
+            <div class="form-field">
+              <label>Total Cost</label>
+              <input type="text" id="totalCost" value="$560.00" readonly style="background: #E2E8F0;" />
+            </div>
+
+            <div class="order-row">
+              <button class="btn btn-buy" onclick="placeOrder('BUY')" style="flex: 1;">Buy</button>
+              <button class="btn btn-sell" onclick="placeOrder('SELL')" style="flex: 1;">Sell</button>
+            </div>
+
+            <div id="message"></div>
+          </div>
+
+          <div class="positions">
+            <div class="positions-title">Your Positions</div>
+            <div id="positionsList"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>© 2025 BlueWave Secure Trading Platform. Educational Demo by Islam, Alinazar & Bekzhan — Astana IT University</div>
+    <div class="footer-links">
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="architecture.html">Architecture</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Trading Demo Implementation
+const assets = {
+  BTC: { name: 'Bitcoin', price: 56000, change: 2.5 },
+  ETH: { name: 'Ethereum', price: 3400, change: 1.8 },
+  SOL: { name: 'Solana', price: 150, change: 3.2 },
+  BNB: { name: 'BNB', price: 450, change: -0.5 },
+  ADA: { name: 'Cardano', price: 0.50, change: 1.2 }
+};
+
+let balance = 10000;
+let positions = {};
+let orders = [];
+
+// Update prices with simulation
+function updatePrices() {
+  Object.keys(assets).forEach(symbol => {
+    const volatility = Math.random() * 0.02 - 0.01; // ±1%
+    assets[symbol].price *= (1 + volatility);
+    assets[symbol].change = ((Math.random() * 8) - 2).toFixed(1);
+  });
+  renderAssets();
+  updateCurrentPrice();
+}
+
+// Render assets list
+function renderAssets() {
+  const container = document.getElementById('assetsList');
+  container.innerHTML = Object.keys(assets).map(symbol => {
+    const asset = assets[symbol];
+    const changeClass = asset.change >= 0 ? 'asset-change-pos' : 'asset-change-neg';
+    return `
+      <div class="order-item" style="cursor: pointer;" onclick="selectAsset('${symbol}')">
+        <div>
+          <div style="font-weight: 600;">${symbol}</div>
+          <div style="font-size: 0.85rem; color: #64748B;">${asset.name}</div>
+        </div>
+        <div style="text-align: right;">
+          <div style="font-weight: 600;">$${asset.price.toFixed(2)}</div>
+          <div class="${changeClass}">${asset.change > 0 ? '+' : ''}${asset.change}%</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// Select asset
+function selectAsset(symbol) {
+  document.getElementById('assetSelect').value = symbol;
+  updateCurrentPrice();
+}
+
+// Update current price and total cost
+function updateCurrentPrice() {
+  const symbol = document.getElementById('assetSelect').value;
+  const price = assets[symbol].price;
+  const quantity = parseFloat(document.getElementById('quantity').value) || 0;
+  
+  document.getElementById('currentPrice').value = `$${price.toFixed(2)}`;
+  document.getElementById('totalCost').value = `$${(price * quantity).toFixed(2)}`;
+}
+
+// Place order
+function placeOrder(type) {
+  const symbol = document.getElementById('assetSelect').value;
+  const quantity = parseFloat(document.getElementById('quantity').value);
+  const price = assets[symbol].price;
+  const total = price * quantity;
+  
+  const msgDiv = document.getElementById('message');
+  
+  if (!quantity || quantity <= 0) {
+    msgDiv.innerHTML = '<div class="msg msg-error">❌ Please enter a valid quantity</div>';
+    return;
+  }
+  
+  if (type === 'BUY') {
+    if (balance < total) {
+      msgDiv.innerHTML = '<div class="msg msg-error">❌ Insufficient balance</div>';
+      return;
+    }
+    
+    balance -= total;
+    positions[symbol] = (positions[symbol] || 0) + quantity;
+    
+    orders.unshift({
+      id: Date.now(),
+      type: 'BUY',
+      symbol,
+      quantity,
+      price,
+      time: new Date().toLocaleTimeString()
+    });
+    
+    msgDiv.innerHTML = `<div class="msg msg-success">✅ Bought ${quantity} ${symbol} for $${total.toFixed(2)}</div>`;
+    
+  } else if (type === 'SELL') {
+    if (!positions[symbol] || positions[symbol] < quantity) {
+      msgDiv.innerHTML = '<div class="msg msg-error">❌ Insufficient position to sell</div>';
+      return;
+    }
+    
+    balance += total;
+    positions[symbol] -= quantity;
+    if (positions[symbol] === 0) delete positions[symbol];
+    
+    orders.unshift({
+      id: Date.now(),
+      type: 'SELL',
+      symbol,
+      quantity,
+      price,
+      time: new Date().toLocaleTimeString()
+    });
+    
+    msgDiv.innerHTML = `<div class="msg msg-success">✅ Sold ${quantity} ${symbol} for $${total.toFixed(2)}</div>`;
+  }
+  
+  updateDisplay();
+}
+
+// Update display
+function updateDisplay() {
+  document.getElementById('balance').textContent = `$${balance.toFixed(2)}`;
+  document.getElementById('availableBalance').textContent = `$${balance.toFixed(2)}`;
+  
+  // Update positions
+  const posContainer = document.getElementById('positionsList');
+  if (Object.keys(positions).length === 0) {
+    posContainer.innerHTML = '<div class="position-item">No open positions</div>';
+  } else {
+    posContainer.innerHTML = Object.keys(positions).map(symbol => {
+      const qty = positions[symbol];
+      const value = qty * assets[symbol].price;
+      return `
+        <div class="position-item">
+          <div style="display: flex; justify-content: space-between;">
+            <div>
+              <strong>${symbol}</strong><br>
+              <span style="font-size: 0.85rem; color: #64748B;">${qty.toFixed(4)} units</span>
+            </div>
+            <div style="text-align: right;">
+              <strong>$${value.toFixed(2)}</strong><br>
+              <span style="font-size: 0.85rem; color: #64748B;">@$${assets[symbol].price.toFixed(2)}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+  
+  // Update order history
+  const orderContainer = document.getElementById('orderHistory');
+  if (orders.length === 0) {
+    orderContainer.innerHTML = '<div class="order-item">No orders yet</div>';
+  } else {
+    orderContainer.innerHTML = orders.slice(0, 10).map(order => {
+      const typeColor = order.type === 'BUY' ? '#16A34A' : '#DC2626';
+      return `
+        <div class="order-item">
+          <div>
+            <div style="font-weight: 600; color: ${typeColor};">${order.type} ${order.symbol}</div>
+            <div style="font-size: 0.85rem; color: #64748B;">${order.time}</div>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-weight: 600;">${order.quantity.toFixed(4)} @ $${order.price.toFixed(2)}</div>
+            <div style="font-size: 0.85rem; color: #64748B;">Total: $${(order.quantity * order.price).toFixed(2)}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+}
+
+// Event listeners
+document.getElementById('assetSelect').addEventListener('change', updateCurrentPrice);
+document.getElementById('quantity').addEventListener('input', updateCurrentPrice);
+
+// Initialize
+renderAssets();
+updateCurrentPrice();
+updateDisplay();
+
+// Update prices every 3 seconds
+setInterval(updatePrices, 3000);
+</script>
+
+</body>
+</html>

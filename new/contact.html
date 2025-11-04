@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Contact — BlueWave Secure Trading Platform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  
+<header>
+  <div class="container navbar">
+    <div class="logo">BlueWave Secure Trading</div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="assets.html">Assets</a>
+      <a href="database.html">Database</a>
+      <a href="security.html">Security</a>
+      <a href="demo.html">Live Demo</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    
+    <h1 class="page-title">Contact Us</h1>
+    <p class="page-subtitle">
+      Get in touch with the BlueWave team for questions, collaboration, or feedback.
+    </p>
+
+    <div class="grid-2" style="margin-top: 2rem;">
+      
+      <!-- Contact Form -->
+      <div class="card">
+        <h2 style="margin-bottom: 1rem;">Send Us a Message</h2>
+        
+        <form onsubmit="handleSubmit(event)">
+          <div class="form-field">
+            <label>Your Name</label>
+            <input type="text" id="name" required placeholder="John Doe" />
+          </div>
+
+          <div class="form-field">
+            <label>Email Address</label>
+            <input type="email" id="email" required placeholder="john@example.com" />
+          </div>
+
+          <div class="form-field">
+            <label>Subject</label>
+            <select id="subject">
+              <option>General Inquiry</option>
+              <option>Technical Question</option>
+              <option>Collaboration Proposal</option>
+              <option>Bug Report</option>
+              <option>Educational Use</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label>Message</label>
+            <textarea id="message" required placeholder="Tell us what you're thinking..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+          
+          <div id="formMessage" style="margin-top: 1rem;"></div>
+        </form>
+
+        <p class="form-muted" style="margin-top: 1rem;">
+          This is a demonstration form. In a production environment, it would send your message to our team.
+        </p>
+      </div>
+
+      <!-- Contact Information -->
+      <div>
+        <div class="card">
+          <h3>📧 Email</h3>
+          <p style="margin-bottom: 0.5rem;">For general inquiries:</p>
+          <a href="mailto:info@bluewave-demo.edu">info@bluewave-demo.edu</a>
+          
+          <p style="margin-top: 1rem; margin-bottom: 0.5rem;">For security issues:</p>
+          <a href="mailto:security@bluewave-demo.edu">security@bluewave-demo.edu</a>
+        </div>
+
+        <div class="card" style="margin-top: 1rem;">
+          <h3>🏫 University</h3>
+          <p>
+            <strong>Astana IT University</strong><br>
+            Mangilik El Avenue, C1<br>
+            Astana, Kazakhstan<br>
+            010000
+          </p>
+        </div>
+
+        <div class="card" style="margin-top: 1rem;">
+          <h3>🌐 Connect With Us</h3>
+          <div style="margin-top: 0.75rem;">
+            <div style="padding: 0.5rem; background: #F8FAFC; border-radius: 0.5rem; margin-bottom: 0.5rem;">
+              <strong>GitHub:</strong> <a href="#">github.com/bluewave-demo</a>
+            </div>
+            <div style="padding: 0.5rem; background: #F8FAFC; border-radius: 0.5rem; margin-bottom: 0.5rem;">
+              <strong>LinkedIn:</strong> Educational Project
+            </div>
+            <div style="padding: 0.5rem; background: #F8FAFC; border-radius: 0.5rem;">
+              <strong>Documentation:</strong> <a href="architecture.html">View Docs</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 1rem;">
+          <h3>⏰ Response Time</h3>
+          <p style="font-size: 0.9rem; color: #64748B;">
+            We typically respond to inquiries within 24-48 hours during university term time. Please note this is an educational project managed by students.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <section class="section">
+      <h2 class="page-title">Frequently Asked Before Contacting</h2>
+      <div class="grid-3">
+        
+        <div class="card">
+          <h3>❓ Have a Question?</h3>
+          <p>Check our comprehensive FAQ page first – it covers most common questions about the platform, its features, and technical implementation.</p>
+          <p style="margin-top: 0.75rem;">
+            <a href="faq.html">Visit FAQ →</a>
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>📚 Need Documentation?</h3>
+          <p>Our technical documentation includes detailed information about database design, security measures, and system architecture.</p>
+          <p style="margin-top: 0.75rem;">
+            <a href="architecture.html">View Documentation →</a>
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>🐛 Found a Bug?</h3>
+          <p>If you've discovered a technical issue or security vulnerability, please report it through our security email for prompt attention.</p>
+          <p style="margin-top: 0.75rem;">
+            <a href="mailto:security@bluewave-demo.edu">Report Issue →</a>
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>© 2025 BlueWave Secure Trading Platform. Educational Demo by Islam, Alinazar & Bekzhan — Astana IT University</div>
+    <div class="footer-links">
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="architecture.html">Architecture</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+  const subject = document.getElementById('subject').value;
+  const message = document.getElementById('message').value;
+  
+  const msgDiv = document.getElementById('formMessage');
+  msgDiv.innerHTML = `
+    <div class="msg msg-success">
+      ✅ Thank you for your message, ${name}! In a production environment, your inquiry about "${subject}" would be sent to our team.
+    </div>
+  `;
+  
+  // Reset form
+  e.target.reset();
+}
+</script>
+
+</body>
+</html>
